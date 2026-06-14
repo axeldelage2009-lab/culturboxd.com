@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Culturboxd</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; background: #0f0f0f; color: #e0e0e0; min-height: 100vh; padding-bottom: 80px; }
+
+    /* NAV */
+    .nav { background: #1a1a1a; border-top: 0.5px solid #333; display: flex; justify-content: space-around; padding: 10px 0 14px; position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; }
+    .nav-btn { background: none; border: none; color: #666; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; padding: 4px 12px; font-family: system-ui, sans-serif; transition: color 0.2s; }
+    .nav-btn.active { color: #e9a84c; }
+    .nav-btn i { font-size: 24px; }
+
+    /* PAGES */
+    .page { display: none; padding: 20px 16px; max-width: 600px; margin: 0 auto; }
+    .page.active { display: block; }
+
+    /* ACCUEIL */
+    .hero { background: #1a1a12; border-radius: 12px; padding: 28px 20px; margin-bottom: 24px; text-align: center; border: 0.5px solid #2a2a1a; }
+    .hero h1 { font-size: 30px; font-weight: 600; color: #e9a84c; margin-bottom: 6px; letter-spacing: -0.5px; }
+    .hero p { color: #888; font-size: 14px; }
+    .section-title { font-size: 12px; font-weight: 500; color: #666; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .cards-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 24px; scrollbar-width: none; }
+    .cards-row::-webkit-scrollbar { display: none; }
+    .card { background: #1a1a1a; border: 0.5px solid #2a2a2a; border-radius: 10px; padding: 12px; min-width: 110px; flex-shrink: 0; cursor: pointer; transition: border-color 0.2s; }
+    .card:hover { border-color: #444; }
+    .card-cover { width: 86px; height: 116px; border-radius: 6px; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+    .card-title { font-size: 12px; font-weight: 500; color: #e0e0e0; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 86px; }
+    .card-sub { font-size: 11px; color: #555; }
+    .stars { color: #e9a84c; font-size: 11px; margin-top: 4px; }
+
+    /* PROFIL */
+    .profile-header { display: flex; align-items: center; gap: 16px; background: #1a1a1a; border-radius: 12px; padding: 20px; margin-bottom: 16px; border: 0.5px solid #2a2a2a; }
+    .avatar { width: 64px; height: 64px; border-radius: 50%; background: #e9a84c; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 600; color: #1a1a1a; flex-shrink: 0; }
+    .profile-name { font-size: 20px; font-weight: 500; color: #e0e0e0; }
+    .profile-bio { font-size: 13px; color: #666; margin-top: 4px; }
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+    .stat { background: #1a1a1a; border: 0.5px solid #2a2a2a; border-radius: 10px; padding: 14px 8px; text-align: center; }
+    .stat-num { font-size: 22px; font-weight: 500; color: #e9a84c; }
+    .stat-label { font-size: 11px; color: #555; margin-top: 2px; }
+    .list-item { background: #1a1a1a; border: 0.5px solid #2a2a2a; border-radius: 10px; padding: 12px; margin-bottom: 8px; display: flex; gap: 12px; align-items: center; }
+    .list-cover { width: 42px; height: 56px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .list-title { font-size: 14px; font-weight: 500; color: #e0e0e0; }
+    .list-meta { font-size: 12px; color: #555; margin-top: 2px; }
+
+    /* ACTIVITE */
+    .activity-item { background: #1a1a1a; border: 0.5px solid #2a2a2a; border-radius: 10px; padding: 14px; margin-bottom: 10px; display: flex; gap: 12px; align-items: flex-start; }
+    .activity-icon { width: 42px; height: 42px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .activity-text { font-size: 13px; color: #e0e0e0; line-height: 1.5; }
+    .activity-text strong { color: #fff; }
+    .activity-sub { font-size: 11px; color: #555; margin-top: 3px; }
+    .activity-time { font-size: 11px; color: #444; margin-left: auto; flex-shrink: 0; padding-top: 2px; }
+
+    /* RECHERCHE */
+    .search-bar { background: #1a1a1a; border: 0.5px solid #333; border-radius: 10px; display: flex; align-items: center; padding: 10px 14px; gap: 10px; margin-bottom: 14px; }
+    .search-bar i { color: #555; font-size: 20px; }
+    .search-bar input { background: none; border: none; color: #e0e0e0; font-size: 15px; outline: none; flex: 1; font-family: system-ui, sans-serif; }
+    .search-bar input::placeholder { color: #444; }
+    .filters { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .filter-btn { background: #1a1a1a; border: 0.5px solid #333; color: #666; border-radius: 20px; padding: 6px 16px; font-size: 12px; cursor: pointer; transition: all 0.2s; font-family: system-ui, sans-serif; }
+    .filter-btn.active { background: #e9a84c; border-color: #e9a84c; color: #1a1a1a; font-weight: 500; }
+    .result-item { background: #1a1a1a; border: 0.5px solid #2a2a2a; border-radius: 10px; padding: 12px; margin-bottom: 8px; display: flex; gap: 12px; align-items: center; }
+    .result-cover { width: 42px; height: 56px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .result-title { font-size: 14px; font-weight: 500; color: #e0e0e0; }
+    .result-meta { font-size: 12px; color: #555; margin-top: 2px; }
+    .badge { font-size: 10px; padding: 2px 8px; border-radius: 10px; margin-top: 5px; display: inline-block; font-weight: 500; }
+    .badge-film { background: #2a1f0a; color: #e9a84c; }
+    .badge-livre { background: #0a1f2a; color: #5bc4f0; }
+    .badge-musique { background: #1a0a2a; color: #c084fc; }
+    .badge-serie { background: #0a2a10; color: #6ee7b7; }
+
+    /* AJOUTER */
+    .add-form { background: #1a1a1a; border: 0.5px solid #2a2a2a; border-radius: 12px; padding: 20px; }
+    .form-title { font-size: 16px; font-weight: 500; color: #e0e0e0; margin-bottom: 20px; }
+    .add-form label { font-size: 12px; color: #666; display: block; margin-bottom: 6px; margin-top: 16px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .add-form input, .add-form select, .add-form textarea { width: 100%; background: #111; border: 0.5px solid #333; border-radius: 8px; color: #e0e0e0; padding: 10px 12px; font-size: 14px; font-family: system-ui, sans-serif; outline: none; transition: border-color 0.2s; }
+    .add-form input:focus, .add-form select:focus, .add-form textarea:focus { border-color: #e9a84c; }
+    .add-form textarea { height: 90px; resize: none; }
+    .add-form select option { background: #1a1a1a; }
+    .type-selector { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .type-opt { background: #111; border: 0.5px solid #333; border-radius: 8px; padding: 12px 4px; text-align: center; cursor: pointer; transition: all 0.2s; }
+    .type-opt.selected { border-color: #e9a84c; background: #1e1a10; }
+    .type-opt i { font-size: 22px; color: #555; display: block; margin-bottom: 4px; }
+    .type-opt.selected i { color: #e9a84c; }
+    .type-opt span { font-size: 11px; color: #555; }
+    .type-opt.selected span { color: #e9a84c; }
+    .rating-row { display: flex; gap: 4px; margin-top: 6px; }
+    .star-btn { background: none; border: none; font-size: 28px; cursor: pointer; color: #2a2a2a; transition: color 0.15s; line-height: 1; }
+    .star-btn.lit { color: #e9a84c; }
+    .submit-btn { width: 100%; background: #e9a84c; border: none; border-radius: 8px; color: #1a1a1a; font-size: 15px; font-weight: 600; padding: 14px; margin-top: 24px; cursor: pointer; font-family: system-ui, sans-serif; transition: opacity 0.2s; }
+    .submit-btn:hover { opacity: 0.9; }
+    .success-msg { display: none; background: #0a2a10; border: 0.5px solid #1a4a20; color: #6ee7b7; border-radius: 8px; padding: 12px; text-align: center; font-size: 14px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+
+  <!-- ACCUEIL -->
+  <div id="accueil" class="page active">
+    <div class="hero">
+      <h1>Culturboxd</h1>
+      <p>Films · Séries · Livres · Musique</p>
+    </div>
+    <div class="section-title">Récemment ajoutés</div>
+    <div class="cards-row">
+      <div class="card"><div class="card-cover" style="background:#1e1a12">🎬</div><div class="card-title">Dune 2</div><div class="card-sub">Film · 2024</div><div class="stars">★★★★★</div></div>
+      <div class="card"><div class="card-cover" style="background:#0a1f2a">📖</div><div class="card-title">Fondation</div><div class="card-sub">Livre · Asimov</div><div class="stars">★★★★☆</div></div>
+      <div class="card"><div class="card-cover" style="background:#1a0a2a">🎵</div><div class="card-title">Radical Optimism</div><div class="card-sub">Musique · Dua Lipa</div><div class="stars">★★★★☆</div></div>
+      <div class="card"><div class="card-cover" style="background:#0a2a10">📺</div><div class="card-title">Shogun</div><div class="card-sub">Série · 2024</div><div class="stars">★★★★★</div></div>
+      <div class="card"><div class="card-cover" style="background:#2a0a10">🎬</div><div class="card-title">Challengers</div><div class="card-sub">Film · 2024</div><div class="stars">★★★★☆</div></div>
+    </div>
+    <div class="section-title">Tendances cette semaine</div>
+    <div class="cards-row">
+      <div class="card"><div class="card-cover" style="background:#0a2a20">📖</div><div class="card-title">Le Problème à 3 corps</div><div class="card-sub">Livre · Liu Cixin</div><div class="stars">★★★★★</div></div>
+      <div class="card"><div class="card-cover" style="background:#1e1a12">🎵</div><div class="card-title">Short n' Sweet</div><div class="card-sub">Musique · Sabrina</div><div class="stars">★★★★☆</div></div>
+      <div class="card"><div class="card-cover" style="background:#1a0a2a">📺</div><div class="card-title">The Bear</div><div class="card-sub">Série · FX</div><div class="stars">★★★★★</div></div>
+      <div class="card"><div class="card-cover" style="background:#2a1a0a">🎬</div><div class="card-title">Oppenheimer</div><div class="card-sub">Film · 2023</div><div class="stars">★★★★★</div></div>
+    </div>
+  </div>
+
+  <!-- PROFIL -->
+  <div id="profil" class="page">
+    <div class="profile-header">
+      <div class="avatar">A</div>
+      <div>
+        <div class="profile-name">Axel</div>
+        <div class="profile-bio">Amateur de culture · Marseille 🇫🇷</div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">42</div><div class="stat-label">Films</div></div>
+      <div class="stat"><div class="stat-num">15</div><div class="stat-label">Séries</div></div>
+      <div class="stat"><div class="stat-num">18</div><div class="stat-label">Livres</div></div>
+      <div class="stat"><div class="stat-num">67</div><div class="stat-label">Musiques</div></div>
+    </div>
+    <div class="section-title">Mes dernières notes</div>
+    <div class="list-item"><div class="list-cover" style="background:#1e1a12">🎬</div><div><div class="list-title">Dune 2</div><div class="list-meta">Film · 2024</div><div class="stars" style="font-size:13px">★★★★★</div></div></div>
+    <div class="list-item"><div class="list-cover" style="background:#1a0a2a">🎵</div><div><div class="list-title">Radical Optimism</div><div class="list-meta">Musique · Dua Lipa</div><div class="stars" style="font-size:13px">★★★★☆</div></div></div>
+    <div class="list-item"><div class="list-cover" style="background:#0a1f2a">📖</div><div><div class="list-title">Fondation</div><div class="list-meta">Livre · Isaac Asimov</div><div class="stars" style="font-size:13px">★★★★☆</div></div></div>
+    <div class="list-item"><div class="list-cover" style="background:#0a2a10">📺</div><div><div class="list-title">Shogun</div><div class="list-meta">Série · FX · 2024</div><div class="stars" style="font-size:13px">★★★★★</div></div></div>
+  </div>
+
+  <!-- ACTIVITE -->
+  <div id="activite" class="page">
+    <div class="section-title">Fil d'activité</div>
+    <div class="activity-item"><div class="activity-icon" style="background:#1e1a12">🎬</div><div><div class="activity-text">Tu as noté <strong>Dune 2</strong> ★★★★★</div><div class="activity-sub">Film · Denis Villeneuve</div></div><div class="activity-time">2h</div></div>
+    <div class="activity-item"><div class="activity-icon" style="background:#1a0a2a">🎵</div><div><div class="activity-text">Tu as ajouté <strong>Short n' Sweet</strong> à ta liste</div><div class="activity-sub">Musique · Sabrina Carpenter</div></div><div class="activity-time">5h</div></div>
+    <div class="activity-item"><div class="activity-icon" style="background:#0a1f2a">📖</div><div><div class="activity-text">Tu as terminé <strong>Fondation</strong></div><div class="activity-sub">Livre · Isaac Asimov</div></div><div class="activity-time">1j</div></div>
+    <div class="activity-item"><div class="activity-icon" style="background:#0a2a10">📺</div><div><div class="activity-text">Tu as commencé <strong>Shogun</strong></div><div class="activity-sub">Série · FX · 2024</div></div><div class="activity-time">2j</div></div>
+    <div class="activity-item"><div class="activity-icon" style="background:#2a0a10">🎬</div><div><div class="activity-text">Tu as noté <strong>Challengers</strong> ★★★★☆</div><div class="activity-sub">Film · Luca Guadagnino</div></div><div class="activity-time">3j</div></div>
+    <div class="activity-item"><div class="activity-icon" style="background:#2a1a0a">🎬</div><div><div class="activity-text">Tu as noté <strong>Oppenheimer</strong> ★★★★★</div><div class="activity-sub">Film · Christopher Nolan</div></div><div class="activity-time">4j</div></div>
+  </div>
+
+  <!-- RECHERCHE -->
+  <div id="recherche" class="page">
+    <div class="search-bar">
+      <i class="ti ti-search"></i>
+      <input type="text" placeholder="Films, séries, livres, musique..." id="searchInput" oninput="filterResults(this.value)">
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="setFilter('tous',this)">Tous</button>
+      <button class="filter-btn" onclick="setFilter('film',this)">Films</button>
+      <button class="filter-btn" onclick="setFilter('serie',this)">Séries</button>
+      <button class="filter-btn" onclick="setFilter('livre',this)">Livres</button>
+      <button class="filter-btn" onclick="setFilter('musique',this)">Musique</button>
+    </div>
+    <div id="results">
+      <div class="result-item" data-type="film"><div class="result-cover" style="background:#1e1a12">🎬</div><div><div class="result-title">Dune 2</div><div class="result-meta">2024 · Denis Villeneuve</div><span class="badge badge-film">Film</span></div></div>
+      <div class="result-item" data-type="serie"><div class="result-cover" style="background:#0a2a10">📺</div><div><div class="result-title">Shogun</div><div class="result-meta">2024 · FX</div><span class="badge badge-serie">Série</span></div></div>
+      <div class="result-item" data-type="livre"><div class="result-cover" style="background:#0a1f2a">📖</div><div><div class="result-title">Fondation</div><div class="result-meta">1951 · Isaac Asimov</div><span class="badge badge-livre">Livre</span></div></div>
+      <div class="result-item" data-type="musique"><div class="result-cover" style="background:#1a0a2a">🎵</div><div><div class="result-title">Radical Optimism</div><div class="result-meta">2024 · Dua Lipa</div><span class="badge badge-musique">Musique</span></div></div>
+      <div class="result-item" data-type="film"><div class="result-cover" style="background:#2a0a10">🎬</div><div><div class="result-title">Challengers</div><div class="result-meta">2024 · Luca Guadagnino</div><span class="badge badge-film">Film</span></div></div>
+      <div class="result-item" data-type="serie"><div class="result-cover" style="background:#1a0a2a">📺</div><div><div class="result-title">The Bear</div><div class="result-meta">2022 · FX</div><span class="badge badge-serie">Série</span></div></div>
+      <div class="result-item" data-type="livre"><div class="result-cover" style="background:#0a2a20">📖</div><div><div class="result-title">Le Problème à 3 corps</div><div class="result-meta">2006 · Liu Cixin</div><span class="badge badge-livre">Livre</span></div></div>
+      <div class="result-item" data-type="musique"><div class="result-cover" style="background:#1e1a12">🎵</div><div><div class="result-title">Short n' Sweet</div><div class="result-meta">2024 · Sabrina Carpenter</div><span class="badge badge-musique">Musique</span></div></div>
+    </div>
+  </div>
+
+  <!-- AJOUTER -->
+  <div id="ajouter" class="page">
+    <div class="add-form">
+      <div class="form-title">Ajouter une œuvre</div>
+      <label>Type</label>
+      <div class="type-selector">
+        <div class="type-opt selected" onclick="selectType(this)"><i class="ti ti-movie"></i><span>Film</span></div>
+        <div class="type-opt" onclick="selectType(this)"><i class="ti ti-device-tv"></i><span>Série</span></div>
+        <div class="type-opt" onclick="selectType(this)"><i class="ti ti-book"></i><span>Livre</span></div>
+        <div class="type-opt" onclick="selectType(this)"><i class="ti ti-music"></i><span>Musique</span></div>
+      </div>
+      <label>Titre</label>
+      <input type="text" id="titre" placeholder="Ex : Dune 2">
+      <label>Auteur / Réalisateur / Artiste</label>
+      <input type="text" placeholder="Ex : Denis Villeneuve">
+      <label>Année</label>
+      <input type="text" placeholder="Ex : 2024">
+      <label>Ta note</label>
+      <div class="rating-row" id="stars">
+        <button class="star-btn" onclick="rate(1)">★</button>
+        <button class="star-btn" onclick="rate(2)">★</button>
+        <button class="star-btn" onclick="rate(3)">★</button>
+        <button class="star-btn" onclick="rate(4)">★</button>
+        <button class="star-btn" onclick="rate(5)">★</button>
+      </div>
+      <label>Commentaire</label>
+      <textarea placeholder="Qu'as-tu pensé de cette œuvre ?"></textarea>
+      <button class="submit-btn" onclick="submitForm()">Ajouter à ma liste</button>
+      <div class="success-msg" id="successMsg">✓ Ajouté à ta liste avec succès !</div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="nav">
+    <button class="nav-btn active" onclick="showPage('accueil',this)"><i class="ti ti-home"></i>Accueil</button>
+    <button class="nav-btn" onclick="showPage('profil',this)"><i class="ti ti-user"></i>Profil</button>
+    <button class="nav-btn" onclick="showPage('activite',this)"><i class="ti ti-activity"></i>Activité</button>
+    <button class="nav-btn" onclick="showPage('recherche',this)"><i class="ti ti-search"></i>Recherche</button>
+    <button class="nav-btn" onclick="showPage('ajouter',this)"><i class="ti ti-plus"></i>Ajouter</button>
+  </nav>
+
+  <script>
+    function showPage(id, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+    function selectType(el) {
+      document.querySelectorAll('.type-opt').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+    let currentRating = 0;
+    function rate(n) {
+      currentRating = n;
+      document.querySelectorAll('.star-btn').forEach((s, i) => s.classList.toggle('lit', i < n));
+    }
+    let currentFilter = 'tous';
+    function setFilter(type, btn) {
+      currentFilter = type;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterResults(document.getElementById('searchInput').value);
+    }
+    function filterResults(query) {
+      document.querySelectorAll('#results .result-item').forEach(el => {
+        const matchType = currentFilter === 'tous' || el.dataset.type === currentFilter;
+        const matchQuery = el.innerText.toLowerCase().includes(query.toLowerCase());
+        el.style.display = matchType && matchQuery ? 'flex' : 'none';
+      });
+    }
+    function submitForm() {
+      const titre = document.getElementById('titre').value.trim();
+      if (!titre) { alert('Ajoute au moins un titre !'); return; }
+      const msg = document.getElementById('successMsg');
+      msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 3000);
+    }
+  </script>
+</body>
+</html>
